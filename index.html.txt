@@ -1,0 +1,1633 @@
+```html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>昭和学院中学校・高等学校 サイエンスアカデミー（SA）コース</title>
+    
+    <!-- Google Fonts（かわいい文字にするためのフォント） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=M+PLUS+Rounded+1c:wght@300;400;500;700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome（顕微鏡や星などのアイコンを表示するためのもの） -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSSスタイリング（すべてのデザインをここに完全に埋め込みました） -->
+    <style>
+        /* デザインシステム */
+        :root {
+            --main-pink: #1A1A1A; /* 韓国風フレンチガーリーを意識して、ソフト黒をメインに */
+            --bg-pastel-pink: #FFF0F2; /* ほんのり色気のある、甘すぎない極薄ベビーピンク */
+            --main-blue: #1A1A1A;
+            --bg-pastel-blue: #F0F4FF; /* 薄いクールブルー */
+            --main-purple: #1A1A1A;
+            --bg-pastel-purple: #F5EFFF; /* 薄いラベンダー */
+            --main-mint: #1A1A1A;
+            --bg-pastel-mint: #EEFAF4; /* 薄いクリーンミント */
+            --main-yellow: #1A1A1A;
+            --bg-pastel-yellow: #FFFCEB; /* 薄いレモンクリーム */
+            
+            --text-dark: #1A1A1A;
+            --text-color: #4A4A4A;
+            --text-muted: #8E8E93;
+            --bg-milky: #FAF9F6; /* ミルキーホワイトの背景 */
+            
+            --border-thick: 3px solid #1A1A1A; /* ぷっくりさせるための太い黒線境界 */
+            --shadow-hard: 6px 6px 0px 0px #1A1A1A; /* 韓国雑貨風のぼかしなしシャドウ */
+            --shadow-hover: 8px 8px 0px 0px #1A1A1A;
+            --font-main: "M PLUS Rounded 1c", "Quicksand", sans-serif;
+            --font-girly: "Fredoka", "M PLUS Rounded 1c", sans-serif;
+        }
+
+        /* 全体リセット */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-milky);
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* ふわふわ浮かぶパステルオブジェクト（理科のイラスト背景装飾） */
+        .floating-bg-element {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.12; /* モノトーンの空間に馴染むソフトな透明度 */
+            filter: grayscale(100%); /* 装飾はモノトーンで統一 */
+        }
+        .el-flask { top: 15%; left: 5%; animation: float 8s ease-in-out infinite; }
+        .el-dna { top: 40%; right: 5%; animation: float 10s ease-in-out infinite; }
+        .el-atom { top: 65%; left: 4%; animation: float 9s ease-in-out infinite; }
+        .el-gear { bottom: 15%; right: 8%; animation: float 11s ease-in-out infinite; }
+        .el-star { top: 85%; left: 8%; animation: float 7s ease-in-out infinite; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(8deg); }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 共通ボタン（ぷっくりモノトーンガーリーボタン） */
+        .btn-pastel {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: #FFFFFF;
+            color: var(--text-dark);
+            font-family: var(--font-girly);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            padding: 12px 28px;
+            border: 2px solid var(--text-dark);
+            border-radius: 9999px;
+            box-shadow: 4px 4px 0px 0px var(--text-dark);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .btn-pastel:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px var(--text-dark);
+            background-color: var(--bg-pastel-pink); /* ほんのりベイビーピンク */
+        }
+        .btn-pastel:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px var(--text-dark);
+        }
+        .btn-pastel.secondary {
+            background-color: var(--text-dark);
+            color: #FFFFFF;
+        }
+        .btn-pastel.secondary:hover {
+            background-color: #4A4A4A;
+        }
+
+        /* セクション共通タイトル（韓国風ミニマル＆ハート付デコ） */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        .section-title h2 {
+            font-family: var(--font-girly);
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--text-dark);
+            display: inline-block;
+            position: relative;
+        }
+        .section-title h2::after {
+            content: " ♡";
+            color: var(--text-dark);
+            font-size: 1.4rem;
+        }
+        .section-title p {
+            font-family: var(--font-girly);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.15em;
+            margin-top: 6px;
+        }
+
+        /* 1. ヘッダーとナビゲーションメニュー */
+        header {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid var(--text-dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-circle {
+            width: 38px;
+            height: 38px;
+            background-color: var(--text-dark);
+            color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-girly);
+            font-weight: 900;
+            font-size: 1.1rem;
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,0.15);
+        }
+        .logo-text {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+        .logo-text span {
+            display: block;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: opacity 0.2s;
+        }
+        .nav-links a:hover {
+            opacity: 0.6;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* 2. メインビジュアル（ヒーローセクション） */
+        #hero {
+            padding: 80px 0;
+            position: relative;
+        }
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .hero-content {
+            z-index: 10;
+        }
+        .hero-tag {
+            display: inline-block;
+            background-color: var(--bg-pastel-pink);
+            color: var(--text-dark);
+            font-family: var(--font-girly);
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 6px 16px;
+            border: 2px solid var(--text-dark);
+            border-radius: 9999px;
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+        }
+        .hero-content h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1.3;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            letter-spacing: -0.03em;
+        }
+        .hero-content h1 span {
+            display: inline-block;
+            background-color: var(--text-dark);
+            color: #FFFFFF;
+            padding: 2px 10px;
+            transform: rotate(-1.5deg);
+            margin-top: 5px;
+        }
+        .hero-content p {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            margin-bottom: 30px;
+            max-width: 480px;
+            font-weight: 500;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .visual-frame {
+            width: 320px;
+            height: 320px;
+            background-color: #FFFFFF;
+            border: var(--border-thick);
+            border-radius: 36px;
+            box-shadow: var(--shadow-hard);
+            overflow: hidden;
+            z-index: 5;
+            position: relative;
+            transform: rotate(2deg);
+        }
+        .visual-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        .visual-frame:hover img {
+            transform: scale(1.05);
+        }
+        /* 可愛いデコシール風パーツ */
+        .visual-deco-1 {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--bg-pastel-pink);
+            border: 2px solid var(--text-dark);
+            border-radius: 50%;
+            z-index: 6;
+            transform: rotate(-15deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .visual-deco-1::before {
+            content: "🧪";
+            font-size: 1.5rem;
+        }
+        .visual-deco-2 {
+            position: absolute;
+            bottom: -10px;
+            right: 0px;
+            width: 80px;
+            height: 40px;
+            background-color: #FFFFFF;
+            border: 2px solid var(--text-dark);
+            border-radius: 12px;
+            z-index: 6;
+            transform: rotate(10deg);
+            box-shadow: 3px 3px 0px 0px var(--text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.75rem;
+        }
+        .visual-deco-2::after {
+            content: "showa.sa ♡";
+        }
+
+        /* 3. コースの理念（SAの想い） */
+        #concept {
+            padding: 100px 0;
+            background-color: #FFFFFF;
+            border-top: 2px solid var(--text-dark);
+            border-bottom: 2px solid var(--text-dark);
+        }
+        .concept-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .concept-img {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+        .img-stack {
+            position: relative;
+            width: 320px;
+            height: 320px;
+        }
+        .stack-item {
+            position: absolute;
+            border: var(--border-thick);
+            background-color: #FFFFFF;
+            box-shadow: var(--shadow-hard);
+            overflow: hidden;
+            border-radius: 24px;
+        }
+        .stack-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .stack-item:hover img {
+            transform: scale(1.03);
+        }
+        .stack-1 {
+            width: 220px;
+            height: 220px;
+            top: 0;
+            left: 0;
+            transform: rotate(-4deg);
+            z-index: 3;
+        }
+        .stack-2 {
+            width: 200px;
+            height: 200px;
+            bottom: 0;
+            right: 0;
+            transform: rotate(6deg);
+            z-index: 4;
+        }
+
+        .concept-content h2 {
+            font-family: var(--font-girly);
+        }
+        .concept-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin-bottom: 24px;
+            position: relative;
+            padding-left: 15px;
+        }
+        .concept-text::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 5px;
+            bottom: 5px;
+            width: 4px;
+            background-color: var(--text-dark);
+            border-radius: 2px;
+        }
+        .highlight-box {
+            background-color: var(--bg-pastel-pink);
+            border: var(--border-thick);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 30px;
+            box-shadow: 4px 4px 0px 0px var(--text-dark);
+        }
+        .highlight-box h4 {
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .highlight-box h4::before {
+            content: "★";
+        }
+        .highlight-box p {
+            font-size: 0.85rem;
+            color: var(--text-color);
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        /* 4. 3つの特色 */
+        #features {
+            padding: 100px 0;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        .feature-card {
+            background-color: #FFFFFF;
+            border: var(--border-thick);
+            border-radius: 32px;
+            padding: 40px 30px 30px;
+            position: relative;
+            box-shadow: var(--shadow-hard);
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        .feature-badge {
+            position: absolute;
+            top: -16px;
+            left: 30px;
+            background-color: #FFFFFF;
+            border: 2px solid var(--text-dark);
+            border-radius: 9999px;
+            padding: 4px 16px;
+            font-family: var(--font-girly);
+            font-size: 0.7rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            box-shadow: 2px 2px 0px 0px var(--text-dark);
+        }
+        .feature-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--text-dark);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 24px;
+            color: var(--text-dark);
+        }
+        .card-1 .feature-icon-wrapper { background-color: var(--bg-pastel-pink); }
+        .card-2 .feature-icon-wrapper { background-color: var(--bg-pastel-blue); }
+        .card-3 .feature-icon-wrapper { background-color: var(--bg-pastel-purple); }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+        }
+        .feature-card p {
+            font-size: 0.8rem;
+            color: var(--text-color);
+            line-height: 1.7;
+            font-weight: 500;
+            text-align: justify;
+        }
+
+        /* 5. カリキュラムとステップ */
+        #curriculum {
+            padding: 100px 0;
+            background-color: #FFFFFF;
+            border-top: 2px solid var(--text-dark);
+            border-bottom: 2px solid var(--text-dark);
+        }
+        .curriculum-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 50px;
+        }
+        .tab-btn {
+            background-color: #FFFFFF;
+            border: 2px solid var(--text-dark);
+            padding: 12px 28px;
+            border-radius: 9999px;
+            font-family: var(--font-main);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            box-shadow: 3px 3px 0px 0px var(--text-dark);
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background-color: var(--text-dark);
+            color: #FFFFFF;
+        }
+        .tab-btn:hover:not(.active) {
+            background-color: var(--bg-pastel-pink);
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .curriculum-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .curriculum-cards-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .curriculum-card-item {
+            background-color: var(--bg-milky);
+            border: 2px solid var(--text-dark);
+            border-radius: 24px;
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            box-shadow: 4px 4px 0px 0px var(--text-dark);
+            transition: transform 0.2s ease;
+        }
+        .curriculum-card-item:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px var(--text-dark);
+        }
+        .curr-step {
+            width: 46px;
+            height: 46px;
+            background-color: #FFFFFF;
+            border: 2px solid var(--text-dark);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-girly);
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            flex-shrink: 0;
+            box-shadow: 2px 2px 0px 0px var(--text-dark);
+        }
+        .curr-info h4 {
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+        .curr-info p {
+            font-size: 0.75rem;
+            color: var(--text-color);
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .curriculum-visual {
+            display: flex;
+            justify-content: center;
+        }
+        .collage-frame {
+            width: 300px;
+            height: 300px;
+            background-color: #FFFFFF;
+            border: var(--border-thick);
+            border-radius: 36px;
+            box-shadow: var(--shadow-hard);
+            overflow: hidden;
+            transform: rotate(3deg);
+        }
+        .collage-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 6. 日常ギャラリー ＆ 在校生の声 */
+        #gallery {
+            padding: 100px 0;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+        .gallery-item {
+            background-color: #FFFFFF;
+            border: var(--border-thick);
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 4px 4px 0px 0px var(--text-dark);
+            aspect-ratio: 1;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(26, 26, 26, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+            text-align: center;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-info h4 {
+            color: #FFFFFF;
+            font-size: 0.9rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+        .gallery-info p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* 在校生の声スライダー */
+        .voice-section {
+            background-color: #FFFFFF;
+            border: var(--border-thick);
+            border-radius: 36px;
+            padding: 50px 40px;
+            box-shadow: var(--shadow-hard);
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .voice-slider {
+            position: relative;
+            min-height: 180px;
+        }
+        .voice-slide {
+            display: none;
+            grid-template-columns: 120px 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        .voice-slide.active {
+            display: grid;
+            animation: fadeIn 0.4s ease;
+        }
+        .voice-avatar-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .voice-avatar {
+            width: 90px;
+            height: 90px;
+            border: 2px solid var(--text-dark);
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: var(--bg-milky);
+            box-shadow: 3px 3px 0px 0px var(--text-dark);
+        }
+        .voice-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .voice-avatar-badge {
+            background-color: var(--bg-pastel-pink);
+            border: 2px solid var(--text-dark);
+            border-radius: 9999px;
+            padding: 2px 10px;
+            font-size: 0.65rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            white-space: nowrap;
+        }
+        .voice-quote {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .voice-author {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-align: right;
+        }
+
+        .voice-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .voice-btn {
+            width: 38px;
+            height: 38px;
+            border: 2px solid var(--text-dark);
+            border-radius: 50%;
+            background-color: #FFFFFF;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px 0px var(--text-dark);
+            transition: all 0.2s ease;
+        }
+        .voice-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 3px 3px 0px 0px var(--text-dark);
+            background-color: var(--bg-pastel-pink);
+        }
+        .voice-btn:active {
+            transform: translateY(1px);
+            box-shadow: 1px 1px 0px 0px var(--text-dark);
+        }
+
+        /* 7. Q&A コーナー */
+        #faq {
+            padding: 100px 0;
+            background-color: #FFFFFF;
+            border-top: 2px solid var(--text-dark);
+        }
+        .faq-list {
+            max-width: 750px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-item {
+            border: 2px solid var(--text-dark);
+            border-radius: 20px;
+            background-color: var(--bg-milky);
+            overflow: hidden;
+            box-shadow: 4px 4px 0px 0px var(--text-dark);
+            transition: transform 0.2s ease;
+        }
+        .faq-item:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 5px 5px 0px 0px var(--text-dark);
+        }
+        .faq-question {
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: var(--text-dark);
+            user-select: none;
+        }
+        .faq-toggle-icon {
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-toggle-icon {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: #FFFFFF;
+        }
+        .faq-answer-inner {
+            padding: 20px 24px;
+            font-size: 0.8rem;
+            color: var(--text-color);
+            line-height: 1.7;
+            font-weight: 500;
+            border-top: 2px solid var(--text-dark);
+        }
+
+        /* 8. 入試・体験会インフォメーション */
+        #entry {
+            padding: 100px 0;
+            background-image: linear-gradient(135deg, var(--bg-pastel-pink) 0%, var(--bg-milky) 100%);
+            border-top: 2px solid var(--text-dark);
+        }
+        .entry-box {
+            background-color: #FFFFFF;
+            border: var(--border-thick);
+            border-radius: 36px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: var(--shadow-hard);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .entry-box h3 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        .entry-box p {
+            font-size: 0.85rem;
+            color: var(--text-color);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 500;
+        }
+        
+        .entry-benefits {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .benefit-item {
+            border: 2px solid var(--text-dark);
+            background-color: var(--bg-pastel-pink);
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 8px 20px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 2px 2px 0px 0px var(--text-dark);
+        }
+
+        /* 9. フッター */
+        footer {
+            background-color: #FFFFFF;
+            border-top: 2px solid var(--text-dark);
+            padding: 80px 24px 30px;
+        }
+        .footer-grid {
+            max-width: 1100px;
+            margin: 0 auto 50px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 1fr;
+            gap: 50px;
+        }
+        .footer-logo-desc h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-girly);
+            font-size: 1.2rem;
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+        .footer-logo-desc p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-weight: 500;
+        }
+        .footer-links h4, .footer-contact h4 {
+            font-size: 0.85rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 6px;
+        }
+        .footer-links h4::after, .footer-contact h4::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--text-dark);
+        }
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+        .footer-contact p {
+            font-size: 0.75rem;
+            color: var(--text-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 0 auto;
+            border-top: 1px solid var(--text-muted);
+            padding-top: 30px;
+            text-align: center;
+        }
+        .footer-bottom p {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content p {
+                margin: 0 auto 30px;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .concept-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .curriculum-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .curriculum-visual {
+                order: -1;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* スマホ展開時にJSで制御 */
+                flex-direction: column;
+                position: absolute;
+                top: 74px;
+                left: 0;
+                width: 100%;
+                background-color: #FFFFFF;
+                border-bottom: 2px solid var(--text-dark);
+                padding: 24px;
+                gap: 16px;
+                box-shadow: 0px 4px 10px rgba(0,0,0,0.05);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .voice-slide {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ふわふわ浮かぶパステルオブジェクト（理科のイラスト背景装飾） -->
+    <svg class="floating-bg-element el-flask" viewBox="0 0 100 100">
+        <path d="M40 20 h20 v10 l15 40 A10 10 0 0 1 67 85 H33 A10 10 0 0 1 25 70 l15 -40 z" fill="#1A1A1A" opacity="0.6"/>
+        <circle cx="50" cy="65" r="12" fill="#fff0f5"/>
+    </svg>
+    <svg class="floating-bg-element el-dna" viewBox="0 0 100 100">
+        <path d="M30 20 Q50 35 70 20 M70 50 Q50 35 30 50 M30 50 Q50 65 70 50 M70 80 Q50 65 30 80" stroke="#1A1A1A" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="30" cy="20" r="5" fill="#1A1A1A"/><circle cx="70" cy="20" r="5" fill="#1A1A1A"/>
+        <circle cx="30" cy="50" r="5" fill="#1A1A1A"/><circle cx="70" cy="50" r="5" fill="#1A1A1A"/>
+        <circle cx="30" cy="80" r="5" fill="#1A1A1A"/><circle cx="70" cy="80" r="5" fill="#1A1A1A"/>
+    </svg>
+    <svg class="floating-bg-element el-atom" viewBox="0 0 100 100">
+        <ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#1A1A1A" stroke-width="2" transform="rotate(30 50 50)"/>
+        <ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#1A1A1A" stroke-width="2" transform="rotate(110 50 50)"/>
+        <ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#1A1A1A" stroke-width="2" transform="rotate(150 50 50)"/>
+        <circle cx="50" cy="50" r="10" fill="#1A1A1A"/>
+    </svg>
+    <svg class="floating-bg-element el-gear" viewBox="0 0 100 100">
+        <path d="M50 35 a15 15 0 1 1 0 30 15 15 0 0 1 0 -30 M50 20 l0 6 M50 74 l0 6 M20 50 l6 0 M74 50 l6 0" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+    <svg class="floating-bg-element el-star" viewBox="0 0 100 100">
+        <polygon points="50,10 61,38 90,38 67,57 76,85 50,68 24,85 33,57 10,38 39,38" fill="#1A1A1A"/>
+    </svg>
+
+    <!-- 1. ヘッダーとナビゲーションメニュー -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-circle">SA</div>
+                <div class="logo-text">
+                    昭和学院中学校・高等学校
+                    <span>サイエンスアカデミーコース</span>
+                </div>
+            </div>
+            
+            <nav class="nav-links" id="navLinks">
+                <a href="#hero">ホーム</a>
+                <a href="#concept">SAの特徴</a>
+                <a href="#features">特色</a>
+                <a href="#curriculum">活動内容</a>
+                <a href="#gallery">ギャラリー</a>
+                <a href="#faq">Q&A</a>
+                <a href="#entry" class="btn-pastel" style="padding: 8px 20px; border-width: 2px;">入試情報</a>
+            </nav>
+            
+            <!-- スマホ用のメニューボタン -->
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. メインビジュアル（ヒーローセクション） -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <span class="hero-tag">Science Academy Course</span>
+                    <h1>あふれる知的好奇心を研究に向け<br><span>科学で遊びつくす</span></h1>
+                    <p>研究は最高の遊び場。一人の「？」をみんなで考え、好奇心で世界を切り拓く。科学で遊び、学びを楽しむコース。</p>
+                    <div class="hero-buttons">
+                        <a href="#concept" class="btn-pastel">SAを覗いてみる <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#entry" class="btn-pastel secondary">説明会情報</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="visual-deco-1"></div>
+                    <div class="visual-deco-2"></div>
+                    <div class="visual-frame">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=600" alt="[サイエンス実験を楽しむ生徒たちのイメージ]" onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=600'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. コースの理念（SAの想い） -->
+    <section id="concept">
+        <div class="container">
+            <div class="concept-grid">
+                <div class="concept-img">
+                    <div class="img-stack">
+                        <div class="stack-item stack-1">
+                            <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&q=80&w=500" alt="[研究室のような最先端の学び舎]" onerror="this.src='https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&q=80&w=500'">
+                        </div>
+                        <div class="stack-item stack-2">
+                            <img src="https://images.unsplash.com/photo-1530210120071-aa1927dd2447?auto=format&fit=crop&q=80&w=500" alt="[理科実験を楽しむパステルな様子]" onerror="this.src='https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&q=80&w=500'">
+                        </div>
+                    </div>
+                </div>
+                <div class="concept-content">
+                    <div class="section-title" style="text-align: left; margin-bottom: 30px;">
+                        <h2>本コースの特徴</h2>
+                        <p>Our Features</p>
+                    </div>
+                    <p class="concept-text">
+好奇心で世界を切り拓く。科学で遊び、学びを楽しむ
+                    </p>
+                    <div class="highlight-box">
+                        <h4>学びのポイント</h4>
+                        <p>論文発表、ディスカッションなどを通じた発表の機会・中央大学や東京学芸大学、Googleなどの社会見学
+</p>
+                    </div>
+                    <a href="#features" class="btn-pastel">Feature point　→</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 3つの特色 -->
+    <section id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>３つの特徴</h2>
+                <p>3 Great Features of SA</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- 特色 1 -->
+                <div class="feature-card card-1">
+                    <span class="feature-badge">Feature 01</span>
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-microscope"></i>
+                    </div>
+                    <h3>本物の探究活動で科学的思考の「型」を習得</h3>
+                    <p>仮説と検証を重ねる論理的かつ科学的思考は、文理を問わず広い分野での活用が期待されます。SAコースでは週1〜2時間の授業と昼休みや放課後などの時間を使い研究活動を実施。未知とされているテーマを見つけ、最新論文に触れながら、自分で論文にまとめることがゴールです。これまでにシロイヌナズナの変異体の解析や、鶏出汁の香気成分と味の数値化、真間川の水質調査など、さまざまなテーマに取り組んできました。</p>
+                </div>
+
+                <!-- 特色 2 -->
+                <div class="feature-card card-2">
+                    <span class="feature-badge">Feature 02</span>
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                    </div>
+                    <h3>興味を糧に、自ら考え学ぶ意欲を高める</h3>
+                    <p>「科学が好き」。その純粋な興味 of 種を育てるため、教科横断の取り組みも。国語や英語などの他教科でも科学にまつわるテーマを取り扱うことで、総合的、探究的な学びの垣根を越えたアプローチに。興味を伸ばし、没頭して得られる喜びは無限大です。学びを強制するのではなく、自ら考え学ぶ姿勢を目指します。</p>
+                </div>
+
+                <!-- 特色 3 -->
+                <div class="feature-card card-3">
+                    <span class="feature-badge">Feature 03</span>
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <h3>専門コースだからこそできる充実した設備と熱意ある指導</h3>
+                    <p>最新のPCRや遺伝子組み換え実験、電子顕微鏡、光化学顕微鏡など、大学の研究室さながらの専門機器に加え、2025年度にはプラネタリウム設備を一新。AIも正しく活用し、興味と知識を深める「おもしろい」「もっと知りたい」という思いを追求し、没頭する。その経験は、次の学びを模索するきっかけにもなるはずです。万全の環境を活かし、自由に楽しみ尽くしてください。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. カリキュラムとステップ（中学校・高校） -->
+    <section id="curriculum">
+        <div class="container">
+            <div class="section-title">
+                <h2>好奇心を刺激する学びのステップ</h2>
+                <p>Curriculum & Core Programs</p>
+            </div>
+
+            <!-- タブボタン -->
+            <div class="curriculum-tabs">
+                <button class="tab-btn active" data-tab="junior">中学校 (探究の芽生え)</button>
+                <button class="tab-btn" data-tab="senior">高等学校 (探究の深化)</button>
+            </div>
+
+            <!-- 中学校コンテンツ -->
+            <div class="tab-content active" id="junior">
+                <div class="curriculum-grid">
+                    <div class="curriculum-cards-wrap">
+                        <div class="curriculum-card-item">
+                            <div class="curr-step">01</div>
+                            <div class="curr-info">
+                                <h4>サイエンス基礎・おもしろ実験</h4>
+                                <p>身の回りの「ふしぎ」に隠された科学を解き明かす楽しい実験。五感を使って科学のルールを体感します。</p>
+                            </div>
+                        </div>
+                        <div class="curriculum-card-item">
+                            <div class="curr-step">02</div>
+                            <div class="curr-info">
+                                <h4>プログラミングとロボティクス</h4>
+                                <p>論理的思考力を楽しく養うビジュアルコーディングや、自作ロボットを動かすSTEM教育プログラムです。</p>
+                            </div>
+                        </div>
+                        <div class="curriculum-card-item">
+                            <div class="curr-step">03</div>
+                            <div class="curr-info">
+                                <h4>自然観察・フィールドワーク</h4>
+                                <p>学校を飛び出し、豊かな自然環境や科学館を訪問。実際の生態系や最先端テクノロジーに触れる校外学習です。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="curriculum-visual">
+                        <div class="collage-frame">
+                            <img src="https://images.unsplash.com/photo-1562774053-401386dfdf8f?auto=format&fit=crop&q=80&w=500" alt="[理科室の楽しい様子]" onerror="this.src='https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=500'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 高校コンテンツ -->
+            <div class="tab-content" id="senior">
+                <div class="curriculum-grid">
+                    <div class="curriculum-cards-wrap">
+                        <div class="curriculum-card-item">
+                            <div class="curr-step">01</div>
+                            <div class="curr-info">
+                                <h4>アカデミックリサーチ(自由研究)</h4>
+                                <p>自ら問いを立て、実験計画を設計、検証する本格的な論文執筆。学会発表レベルの成果を目指します。</p>
+                            </div>
+                        </div>
+                        <div class="curriculum-card-item">
+                            <div class="curr-step">02</div>
+                            <div class="curr-info">
+                                <h4>大学・企業共同ラボプロジェクト</h4>
+                                <p>一流大学の研究室や企業の開発チームと連携した長期プロジェクト。実践的なイノベーション力を養います。</p>
+                            </div>
+                        </div>
+                        <div class="curriculum-card-item">
+                            <div class="curr-step">03</div>
+                            <div class="curr-info">
+                                <h4>グローバル発表・国際交流</h4>
+                                <p>他校との合同サイエンスフェアや英語プレゼンテーション大会へ挑戦し、発信力を世界基準へと高めます。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="curriculum-visual">
+                        <div class="collage-frame" style="transform: rotate(-3deg);">
+                            <img src="https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&q=80&w=500" alt="[真剣に議論する高校生の様子]" onerror="this.src='https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=500'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 日常ギャラリー ＆ 在校生の声 -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>研究の様子</h2>
+                <p>Research situation</p>
+            </div>
+
+            <!-- 画像ギャラリー -->
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&q=80&w=300" alt="[実験ノートをとる様子]" onerror="this.src='https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&q=80&w=300'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>実験記録ノート</h4>
+                            <p>すべての行動を記録し今後の実験に役立てる</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=300" alt="[チーム開発ミーティング]" onerror="this.src='https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?auto=format&fit=crop&q=80&w=300'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>チーム研究発表</h4>
+                            <p>総合の時間にチームごとに進捗報告</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&q=80&w=300" alt="[最新顕微鏡を覗く様子]" onerror="this.src='https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=300'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>高性能な実験器具</h4>
+                            <p>質の高い実験器具を用いて実験を行います</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1516534775068-ba3e84589d90?auto=format&fit=crop&q=80&w=300" alt="[笑顔のサイエンス女子]" onerror="this.src='https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80&w=300'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>学びの笑顔</h4>
+                            <p>発見した瞬間のきらめく表情</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- スライド式の生徒の声 -->
+            <div class="voice-section">
+                <div class="voice-slider">
+                    
+                    <div class="voice-slide active">
+                        <div class="voice-avatar-wrap">
+                            <div class="voice-avatar">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200" alt="[SAコース在校生Aさん]" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=200'">
+                            </div>
+                            <span class="voice-avatar-badge">中学2年</span>
+                        </div>
+                        <div class="voice-content">
+                            <p class="voice-quote">「ただ暗記するだけじゃなくて、なんでそうなるのかを先生と一緒に実験して目の前で確かめられるのがすごく楽しいです！お気に入りはスライムで学ぶ高分子実験！」</p>
+                            <p class="voice-author">M.K. さん （市川市立小学校出身）</p>
+                        </div>
+                    </div>
+
+                    <div class="voice-slide">
+                        <div class="voice-avatar-wrap">
+                            <div class="voice-avatar">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=200" alt="[SAコース在校生Bくん]" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200'">
+                            </div>
+                            <span class="voice-avatar-badge">高校1年</span>
+                        </div>
+                        <div class="voice-content">
+                            <p class="voice-quote">「SAコースに入ってから、プログラミングや大学との連携授業を通じて、将来研究者になりたいという夢が具体的になりました。毎日新しい発見があります！」</p>
+                            <p class="voice-author">T.S. くん （昭和学院中学校出身）</p>
+                        </div>
+                    </div>
+
+                    <div class="voice-slide">
+                        <div class="voice-avatar-wrap">
+                            <div class="voice-avatar">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200" alt="[SAコース卒業生Cさん]" onerror="this.src='https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=200'">
+                            </div>
+                            <span class="voice-avatar-badge">高校3年</span>
+                        </div>
+                        <div class="voice-content">
+                            <p class="voice-quote">「英語で自分の研究を発表した経験は、他では得られない自信になりました。受験に向けての研究論文作成も、先生方がマンツーマンで支えてくれます。」</p>
+                            <p class="voice-author">Y.H. さん （船橋市立小学校出身）</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="voice-controls">
+                    <button class="voice-btn" id="prevVoice"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="voice-btn" id="nextVoice"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 7. Q&A コーナー -->
+    <section id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>よくあるご質問</h2>
+                <p>Frequently Asked Questions</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1. 理数科目が苦手でも、SAコースについていけますか？</span>
+                        <i class="fa-solid fa-plus faq-toggle-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            もちろん大丈夫です！SAコースは「理系エリート養成」だけを目的とするのではないため、まずは「なぜだろう？」という好奇心を育むことを大切にしています。実験を中心とした体感授業から入るので、楽しみながら自然と得意になっていきますよ。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2. 普通クラスとの交流はありますか？</span>
+                        <i class="fa-solid fa-plus faq-toggle-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            はい、十分にあります。体育祭や文化祭といった学校全体の行事、部活動、生徒会活動はすべてのコースの生徒が一緒に行います。コースの枠を超えて、たくさんの友達をつくることができます。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3. 高校からの外部進学と内部進学の割合はどれくらいですか？</span>
+                        <i class="fa-solid fa-plus faq-toggle-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            年度によって若干の変動はありますが、概ね内進生が約9割、高校から入学してくる外進生が1割程度です。高校1年生のスタート時に交流オリエンテーションなどを行い、スムーズに馴染めるようなサポートを行っています。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. 入試・体験会インフォメーション -->
+    <section id="entry">
+        <div class="container">
+            <div class="entry-box">
+                <span class="hero-tag">Admissions Open</span>
+                <h3>きらきら輝く科学の未来を、<br>いっしょに体験しよう。</h3>
+                <p>昭和学院中学校・高等学校サイエンスアカデミー(SA)コースでは、未来を変える小さな研究員たちをお待ちしています。まずはオープンスクールで実際の実験の楽しさを体験してみませんか?</p>
+                
+                <div class="entry-benefits">
+                    <div class="benefit-item"><i class="fa-solid fa-heart"></i> 個別相談随時</div>
+                    <div class="benefit-item"><i class="fa-solid fa-star"></i> 体験授業開催中</div>
+                    <div class="benefit-item"><i class="fa-solid fa-sparkles"></i> 施設見学OK</div>
+                </div>
+
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <a href="#" class="btn-pastel" onclick="showNotice('学校パンフレットのダウンロードをお申し込みいただきました！メールにてデジタルカタログをお送りいたします。')">資料請求はこちら <i class="fa-solid fa-paper-plane"></i></a>
+                    <a href="#" class="btn-pastel secondary" onclick="showNotice('オープンスクール・学校説明会のご予約画面へ移行します。（模擬システム）')">説明会・見学予約</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. フッター -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-logo-desc">
+                <h3><div class="logo-circle" style="width: 35px; height: 35px; font-size: 1rem;">SA</div> 昭和学院SAコース</h3>
+                <p>自ら学び、自ら考え、自ら道をひらく。豊かな感性を育みながら、世界で活躍できるサイエンスマインドを備えたリーダーを育成します。</p>
+            </div>
+            <div class="footer-links">
+                <h4>コースメニュー</h4>
+                <ul>
+                    <li><a href="#hero">ホーム</a></li>
+                    <li><a href="#concept">SAの想い</a></li>
+                    <li><a href="#features">コースの特色</a></li>
+                    <li><a href="#curriculum">カリキュラム</a></li>
+                    <li><a href="#faq">よくあるご質問</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>昭和学院中学校・高等学校</h4>
+                <p><i class="fa-solid fa-location-dot"></i> 〒272-0823 千葉県市川市東菅野2丁目17-1</p>
+                <p><i class="fa-solid fa-phone"></i> 047-323-4171（代表）</p>
+                <p><i class="fa-solid fa-envelope"></i> info@showagakuin.ac.jp</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Showa Gakuin Junior & Senior High School. All Rights Reserved. Created with Love & Pastel Science.</p>
+        </div>
+    </footer>
+
+    <!-- 通知モーダル -->
+    <div id="noticeModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(5px);">
+        <div style="background: white; padding: 40px; border-radius: 30px; max-width: 450px; width: 90%; text-align: center; box-shadow: var(--shadow-hard); border: var(--border-thick); animation: float 6s ease-in-out infinite;">
+            <div style="font-size: 3rem; color: var(--text-dark); margin-bottom: 20px;"><i class="fa-solid fa-heart-circle-check"></i></div>
+            <h4 style="font-size: 1.3rem; margin-bottom: 15px; color: var(--text-dark); font-weight: 700;">ありがとうございます！</h4>
+            <p id="noticeText" style="font-size: 0.9rem; color: var(--text-color); margin-bottom: 25px; line-height: 1.6; font-weight: 500;"></p>
+            <button class="btn-pastel" onclick="closeNotice()" style="cursor: pointer;">とじる</button>
+        </div>
+    </div>
+
+    <!-- JavaScript動作制御 -->
+    <script>
+        // スマホ用ハンバーガーメニューの開閉
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                const icon = menuToggle.querySelector('i');
+                if(navLinks.classList.contains('active')) {
+                    icon.className = "fa-solid fa-xmark";
+                } else {
+                    icon.className = "fa-solid fa-bars";
+                }
+            });
+
+            // リンクをクリックしたらメニューを閉じる
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    menuToggle.querySelector('i').className = "fa-solid fa-bars";
+                });
+            });
+        }
+
+        // カリキュラムタブ切り替え
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        if (tabBtns.length > 0 && tabContents.length > 0) {
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+
+                    btn.classList.add('active');
+                    const tabId = btn.getAttribute('data-tab');
+                    const targetContent = document.getElementById(tabId);
+                    if (targetContent) {
+                        targetContent.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // スライド式の生徒の声コントロール
+        const voiceSlides = document.querySelectorAll('.voice-slide');
+        const prevVoice = document.getElementById('prevVoice');
+        const nextVoice = document.getElementById('nextVoice');
+        let currentVoiceIndex = 0;
+
+        function showVoice(index) {
+            if (voiceSlides.length > 0) {
+                voiceSlides.forEach(slide => slide.classList.remove('active'));
+                voiceSlides[index].classList.add('active');
+            }
+        }
+
+        if (prevVoice && nextVoice && voiceSlides.length > 0) {
+            prevVoice.addEventListener('click', () => {
+                currentVoiceIndex--;
+                if (currentVoiceIndex < 0) {
+                    currentVoiceIndex = voiceSlides.length - 1;
+                }
+                showVoice(currentVoiceIndex);
+            });
+
+            nextVoice.addEventListener('click', () => {
+                currentVoiceIndex++;
+                if (currentVoiceIndex >= voiceSlides.length) {
+                    currentVoiceIndex = 0;
+                }
+                showVoice(currentVoiceIndex);
+            });
+        }
+
+        // よくあるご質問アコーディオン
+        const faqQuestions = document.querySelectorAll('.faq-question');
+
+        if (faqQuestions.length > 0) {
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const item = question.parentElement;
+                    const answer = item.querySelector('.faq-answer');
+                    const isActive = item.classList.contains('active');
+
+                    // 他を閉じる
+                    document.querySelectorAll('.faq-item').forEach(i => {
+                        i.classList.remove('active');
+                        const ans = i.querySelector('.faq-answer');
+                        if (ans) ans.style.maxHeight = null;
+                    });
+
+                    if (!isActive && answer) {
+                        item.classList.add('active');
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                    }
+                });
+            });
+        }
+
+        // 通知モーダル（ポップアップ）
+        const noticeModal = document.getElementById('noticeModal');
+        const noticeText = document.getElementById('noticeText');
+
+        function showNotice(message) {
+            if (noticeModal && noticeText) {
+                noticeText.innerText = message;
+                noticeModal.style.display = 'flex';
+            }
+        }
+
+        function closeNotice() {
+            if (noticeModal) {
+                noticeModal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
+
+```
